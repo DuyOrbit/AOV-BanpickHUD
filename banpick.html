@@ -3,90 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AOV TOURNAMENT HUD - BANPICK & REVEAL</title>
+    <title>AOV TOURNAMENT HUD - ARENA BROADCAST</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- REVEAL OVERLAY (ORIGINAL SLIDING ROWS) -->
+    <!-- REVEAL OVERLAY (02 · CHỜ VÀO TRẬN — ARENA BROADCAST) -->
     <div id="reveal-overlay">
-        <div class="reveal-row top" id="grid-t2-reveal"></div>
-        <div class="reveal-row bottom" id="grid-t1-reveal"></div>
+        <!-- TOP EVENT HEADER -->
+        <div class="rev-event-header">
+            <div class="rev-header-rule"></div>
+            <div class="rev-header-accent"></div>
+            <div class="rev-header-title">ARENA OF GLORY</div>
+            <div class="rev-header-season" id="rev-header-season">SPRING 2026</div>
+            <div class="rev-header-badge">ĐỘI HÌNH THI ĐẤU</div>
+            <div class="rev-header-stage" id="rev-header-stage">GROUP STAGE / 2ND LEG</div>
+        </div>
+
+        <!-- ROW 1: BLUE TEAM (SAIGON PHANTOM) -->
+        <div class="rev-team-row blue" id="rev-row-blue">
+            <div class="rev-team-title" id="rev-title-t1">SAIGON PHANTOM</div>
+            <div class="rev-side-tag blue">BLUE SIDE</div>
+            <div class="rev-watermark-tag" id="rev-watermark-t1">SGP</div>
+            <div class="rev-cards-deck" id="rev-cards-t1"></div>
+        </div>
+
+        <!-- CENTER MATCH STATUS BAND -->
+        <div class="rev-match-band">
+            <div class="rev-match-label">TỈ SỐ LOẠT TRẬN</div>
+            <div class="rev-scores-cluster">
+                <span class="rev-team-tag blue" id="rev-tag-t1">SGP</span>
+                <span class="rev-score-num" id="rev-band-score-t1">0</span>
+                <span class="rev-dash">—</span>
+                <span class="rev-score-num" id="rev-band-score-t2">0</span>
+                <span class="rev-team-tag red" id="rev-tag-t2">1S</span>
+            </div>
+            <div class="rev-band-divider"></div>
+            <div class="rev-game-label" id="rev-band-game">VÁN 1</div>
+            <div class="rev-status-label" id="rev-band-status">CHỜ VÀO TRẬN</div>
+        </div>
+
+        <!-- ROW 2: RED TEAM (ONE STAR ESPORTS) -->
+        <div class="rev-team-row red" id="rev-row-red">
+            <div class="rev-team-title" id="rev-title-t2">ONE STAR ESPORTS</div>
+            <div class="rev-side-tag red">RED SIDE</div>
+            <div class="rev-watermark-tag" id="rev-watermark-t2">1S</div>
+            <div class="rev-cards-deck" id="rev-cards-t2"></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="rev-footer-bar">
+            <div class="rev-footer-rule"></div>
+            <div class="rev-footer-event" id="rev-footer-event">ARENA OF GLORY SPRING 2026</div>
+            <div class="rev-footer-t1" id="rev-footer-t1">BLUE SIDE / TEAM 1</div>
+            <div class="rev-footer-t2" id="rev-footer-t2">TEAM 2 / RED SIDE</div>
+        </div>
     </div>
 
+    <!-- MAIN BROADCAST CANVAS (01 · BAN PICK — ARENA BROADCAST) -->
     <div id="hud-container">
+        <!-- TOP BROADCAST HEADER -->
+        <div class="broadcast-top-header">
+            <div class="top-rule"></div>
+            <div class="top-title">ARENA OF GLORY</div>
+            <div class="top-phase" id="draft-phase-label">DRAFT PHASE</div>
+            <div class="top-stage-meta" id="draft-stage-meta">SPRING 2026  /  GROUP STAGE · 2ND LEG</div>
+        </div>
+
         <!-- UPPER CORNERS: LAST PICK (GLOBAL BAN PICK) -->
         <div class="global-bans-hud left" id="draft-global-bans-t1"></div>
         <div class="global-bans-hud right" id="draft-global-bans-t2"></div>
 
-        <!-- UPPER DRAFT HEADER RIBBON (TEAM WINGS + SCORES + 4 BANS) -->
-        <div class="draft-top-ribbon">
-            <div class="ribbon-side left">
-                <div class="team-wing t1">
-                    <div class="wing-logo-box">
-                        <img class="wing-team-logo" id="draft-logo-t1" alt="T1">
-                    </div>
-                    <div class="wing-team-info">
-                        <div class="wing-team-tag">BLUE SIDE</div>
-                        <div class="wing-team-name" id="draft-team-name-t1">TEAM 1</div>
-                    </div>
-                </div>
-                <div class="team-score-box t1">
-                    <span id="draft-score-t1">0</span>
-                </div>
-                <div class="bans-bottom-aligned left" id="draft-bans-t1"></div>
+        <!-- SCORE AND BANS RIBBON (DRAFT BASE) -->
+        <div class="draft-score-bans-base">
+            <!-- BLUE SIDE -->
+            <div class="draft-team-edge blue"></div>
+            <div class="draft-team-info-box left">
+                <div class="draft-side-tag blue">BLUE SIDE</div>
+                <div class="draft-team-name-text" id="draft-team-name-t1">SAIGON PHANTOM</div>
+            </div>
+            <div class="draft-series-score-box blue">
+                <span id="draft-score-t1">0</span>
+            </div>
+            <div class="draft-bans-strip left" id="draft-bans-t1">
+                <!-- 4 Blue Bans -->
             </div>
 
-            <div class="ribbon-side right">
-                <div class="bans-bottom-aligned right" id="draft-bans-t2"></div>
-                <div class="team-score-box t2">
-                    <span id="draft-score-t2">0</span>
+            <!-- CENTER STATUS -->
+            <div class="draft-center-status">
+                <div class="center-stage-text" id="draft-center-stage">GROUP STAGE / 2ND LEG</div>
+                <div class="center-game-match-row">
+                    <div class="center-game-text" id="draft-center-game">VÁN 1</div>
+                    <div class="center-timer-text" id="draft-timer-val">60</div>
+                    <div class="center-action-status" id="draft-action-status">ĐANG CHỌN</div>
                 </div>
-                <div class="team-wing t2">
-                    <div class="wing-team-info">
-                        <div class="wing-team-tag">RED SIDE</div>
-                        <div class="wing-team-name" id="draft-team-name-t2">TEAM 2</div>
-                    </div>
-                    <div class="wing-logo-box">
-                        <img class="wing-team-logo" id="draft-logo-t2" alt="T2">
-                    </div>
-                </div>
+            </div>
+
+            <!-- RED SIDE -->
+            <div class="draft-bans-strip right" id="draft-bans-t2">
+                <!-- 4 Red Bans -->
+            </div>
+            <div class="draft-series-score-box red">
+                <span id="draft-score-t2">0</span>
+            </div>
+            <div class="draft-team-info-box right">
+                <div class="draft-side-tag red">RED SIDE</div>
+                <div class="draft-team-name-text" id="draft-team-name-t2">ONE STAR ESPORTS</div>
+            </div>
+            <div class="draft-team-edge red"></div>
+
+            <!-- TIME TRACK -->
+            <div class="draft-time-track">
+                <div class="draft-time-fill" id="timer-progress-fill"></div>
             </div>
         </div>
 
-        <!-- FULL-WIDTH SMOOTH 60FPS FLOWING TIMER BAR -->
-        <div class="timer-bar-outer">
-            <div class="timer-side"><div class="timer-fill left" id="timer-bar-l"></div></div>
-            <div class="timer-side"><div class="timer-fill right" id="timer-bar-r"></div></div>
-        </div>
-
-        <!-- BOTTOM DRAFT BAR: 5 TALL PICKS LEFT + NARROW VERTICAL PILLAR + 5 TALL PICKS RIGHT -->
-        <div class="bottom-draft-bar">
-            <div class="picks-half t1" id="draft-picks-t1"></div>
-            
-            <div class="center-pillar-divider">
-                <div class="pillar-crest">
-                    <svg viewBox="0 0 24 24" width="22" height="22">
-                        <path d="M12 2L15.5 8.5L22 9.5L17 14.5L18.5 21L12 17.5L5.5 21L7 14.5L2 9.5L8.5 8.5L12 2Z" fill="url(#goldGrad)" stroke="#fff" stroke-width="0.6"/>
-                        <defs>
-                            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#fff2a8"/>
-                                <stop offset="50%" stop-color="#ffcc00"/>
-                                <stop offset="100%" stop-color="#b87700"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-                <div class="pillar-vertical-track">
-                    <span class="pillar-vertical-text" id="draft-pillar-label">ARENA OF VALOR</span>
-                </div>
-                <div class="pillar-timer-box">
-                    <div class="pillar-timer-label">TIME</div>
-                    <div class="center-timer-text" id="draft-timer-val">60s</div>
-                </div>
+        <!-- HERO DRAFT DECK (BOTTOM 10 PICKS) -->
+        <div class="draft-deck-container">
+            <div class="picks-grid-deck left" id="draft-picks-t1"></div>
+            <div class="center-aog-pillar">
+                <div class="aog-pillar-text">A<br>O<br>G</div>
+                <div class="aog-pillar-num" id="draft-pillar-num">01</div>
             </div>
-
-            <div class="picks-half t2" id="draft-picks-t2"></div>
+            <div class="picks-grid-deck right" id="draft-picks-t2"></div>
         </div>
     </div>
 
@@ -123,7 +164,7 @@
                 <text x="50" y="60" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#ff5e5e" text-anchor="middle">T2</text>
             </svg>
         `);
-        
+
         // GLOBAL STATE
         const API_BASE = (window.location.protocol === 'file:') ? 'http://localhost:3000' : '';
         let heroesList = [];
@@ -153,14 +194,13 @@
             })
             .catch(e => console.error("Could not load heroes.json", e));
 
-        // CONTINUOUS 60FPS SMOOTH TIMER BAR LOOP
+        // CONTINUOUS 60FPS SMOOTH TIMER PROGRESS LOOP
         function animateSmoothTimer(now) {
             const dt = Math.max(0, Math.min(0.2, (now - lastFramePerf) / 1000));
             lastFramePerf = now;
 
-            const barL = document.getElementById('timer-bar-l');
-            const barR = document.getElementById('timer-bar-r');
-            if (barL && barR) {
+            const fillBar = document.getElementById('timer-progress-fill');
+            if (fillBar) {
                 if (isRefilling) {
                     const stepUp = Math.max(90 * dt, (60 - smoothRemaining) * 12 * dt);
                     smoothRemaining = Math.min(60, smoothRemaining + stepUp);
@@ -174,8 +214,7 @@
                     smoothRemaining = syncedTimerVal;
                 }
                 const pct = Math.max(0, Math.min(100, (smoothRemaining / 60) * 100));
-                barL.style.width = `${pct.toFixed(4)}%`;
-                barR.style.width = `${pct.toFixed(4)}%`;
+                fillBar.style.width = `${pct.toFixed(4)}%`;
             }
             requestAnimationFrame(animateSmoothTimer);
         }
@@ -233,12 +272,15 @@
             }
 
             const td = data.teamData;
-            document.getElementById('draft-team-name-t1').innerText = td.t1.name;
-            document.getElementById('draft-team-name-t2').innerText = td.t2.name;
-            document.getElementById('draft-logo-t1').src = td.t1.logo || DEFAULT_LOGO_BLUE_SVG;
-            document.getElementById('draft-logo-t2').src = td.t2.logo || DEFAULT_LOGO_RED_SVG;
-            document.getElementById('draft-score-t1').innerText = td.t1.score;
-            document.getElementById('draft-score-t2').innerText = td.t2.score;
+            const t1Name = (td.t1 && td.t1.name) ? td.t1.name : "TEAM 1";
+            const t2Name = (td.t2 && td.t2.name) ? td.t2.name : "TEAM 2";
+            const t1Score = (td.t1 && td.t1.score !== undefined) ? td.t1.score : 0;
+            const t2Score = (td.t2 && td.t2.score !== undefined) ? td.t2.score : 0;
+
+            document.getElementById('draft-team-name-t1').innerText = t1Name;
+            document.getElementById('draft-team-name-t2').innerText = t2Name;
+            document.getElementById('draft-score-t1').innerText = t1Score;
+            document.getElementById('draft-score-t2').innerText = t2Score;
             
             const timerVal = (data.timer !== undefined) ? data.timer : 60;
             const runningFlag = !!data.timerRunning;
@@ -265,23 +307,60 @@
             lastTimer = timerVal;
             lastSyncedStep = stepVal;
 
+            // Timer display
             const timerTextEl = document.getElementById('draft-timer-val');
             if (timerTextEl) {
-                timerTextEl.innerText = `${String(timerVal).padStart(2, '0')}s`;
-                timerTextEl.style.color = timerVal <= 10 ? '#ff2a54' : '#ffcc00';
+                timerTextEl.innerText = `${timerVal}`;
+                timerTextEl.style.color = timerVal <= 10 ? '#FF6578' : '#F3F6FC';
             }
 
-            const stageStr = (data.stage !== undefined) ? data.stage.trim() : "GROUP STAGE 1";
-            const seriesStr = (data.seriesType !== undefined) ? data.seriesType.trim() : "";
+            // Stage & Match Info
+            const stageStr = (data.stage !== undefined && data.stage.trim()) ? data.stage.trim() : "GROUP STAGE / 2ND LEG";
+            const seriesStr = (data.seriesType !== undefined && data.seriesType.trim()) ? data.seriesType.trim() : "VÁN 1";
 
-            const pillarLabel = document.getElementById('draft-pillar-label');
-            if (pillarLabel) {
-                pillarLabel.innerText = seriesStr || stageStr || "";
-                pillarLabel.style.display = (seriesStr || stageStr) ? 'block' : 'none';
+            const centerStageEl = document.getElementById('draft-center-stage');
+            if (centerStageEl) centerStageEl.innerText = stageStr;
+
+            const centerGameEl = document.getElementById('draft-center-game');
+            if (centerGameEl) centerGameEl.innerText = seriesStr;
+
+            const stageMetaEl = document.getElementById('draft-stage-meta');
+            if (stageMetaEl) {
+                stageMetaEl.innerText = stageStr.toUpperCase().includes("SPRING") ? stageStr : `SPRING 2026  /  ${stageStr}`;
+            }
+
+            // Action status & timer bar color
+            const actionStatusEl = document.getElementById('draft-action-status');
+            const timerFillEl = document.getElementById('timer-progress-fill');
+            const isRedTurn = isRedSidePicking(data);
+
+            if (actionStatusEl) {
+                actionStatusEl.innerText = runningFlag ? "ĐANG CHỌN" : "CHỜ BẮT ĐẦU";
+                actionStatusEl.style.color = isRedTurn ? "#FF6578" : "#53D9FF";
+            }
+            if (timerFillEl) {
+                timerFillEl.style.background = isRedTurn ? "#FF6578" : "#53D9FF";
+            }
+
+            const pillarNumEl = document.getElementById('draft-pillar-num');
+            if (pillarNumEl) {
+                const gameMatch = seriesStr.match(/\d+/);
+                const gameNum = gameMatch ? gameMatch[0] : (stepVal || 1);
+                pillarNumEl.innerText = String(gameNum).padStart(2, '0');
             }
 
             renderDraftSlots(data, masterConfigs);
             renderGlobalBansHUD(data);
+        }
+
+        function isRedSidePicking(data) {
+            for (let i = 0; i < 5; i++) {
+                if (data[`t2_p${i}`] && data[`t2_p${i}`].drafting) return true;
+            }
+            for (let i = 1; i <= 4; i++) {
+                if (data[`t2_ban${i}`] && data[`t2_ban${i}`].drafting) return true;
+            }
+            return false;
         }
 
         let slotCache = {};
@@ -292,7 +371,7 @@
             const hero = (heroesList && heroesList.length > 0) ? heroesList.find(h => h.id === heroId) : null;
             if (hero) {
                 let searchName = hero.name;
-                if (searchName === "Zanis") searchName = "Tri\u1ec7u V\u00e2n";
+                if (searchName === "Zanis") searchName = "Triệu Vân";
                 const encodedName = encodeURIComponent(searchName);
                 return `images/ban/${encodedName}.jpg`;
             }
@@ -310,6 +389,7 @@
 
                 const hist = (td[teamKey] && Array.isArray(td[teamKey].history)) ? td[teamKey].history : [];
                 const validGames = hist.filter(g => Array.isArray(g) && g.length > 0);
+                const teamName = (td[teamKey] && td[teamKey].name) ? td[teamKey].name : (teamKey === 't1' ? 'SAIGON PHANTOM' : 'ONE STAR');
 
                 if (!isEnabled || validGames.length === 0) {
                     if (globalBanCache[teamKey] !== 'EMPTY') {
@@ -320,33 +400,36 @@
                     return;
                 }
 
-                const sig = `${heroDbReady}|${JSON.stringify(validGames)}`;
+                const sig = `${heroDbReady}|${teamName}|${JSON.stringify(validGames)}`;
                 if (globalBanCache[teamKey] === sig) return;
                 globalBanCache[teamKey] = sig;
-                container.style.display = 'flex';
+                container.style.display = 'block';
 
                 const rowsHTML = validGames.map((gamePicks, gIdx) => {
                     const iconsHTML = gamePicks.map(hId => {
                         const iconSrc = getBanIconPath(hId);
                         return `
-                            <div class="gban-hud-icon" title="${heroNameMap[hId] || hId}">
+                            <div class="gban-box-item" title="${heroNameMap[hId] || hId}">
                                 <img src="${iconSrc}" onerror="this.onerror=null;this.src='images/${hId}'">
+                                <div class="gban-box-keyline"></div>
                             </div>
                         `;
                     }).join('');
                     return `
-                        <div class="gban-hud-group ${teamKey}">
-                            <div class="gban-hud-tag">G${gIdx + 1}</div>
-                            <div class="gban-hud-icons">${iconsHTML}</div>
+                        <div class="gban-row-entry">
+                            <span class="gban-game-tag">G${gIdx + 1}</span>
+                            <div class="gban-heroes-line">${iconsHTML}</div>
                         </div>
                     `;
                 }).join('');
 
                 container.innerHTML = `
-                    <div class="gban-hud-header ${teamKey}">
-                        <span>LAST PICK</span>
+                    <div class="gban-accent-bar ${teamKey}"></div>
+                    <div class="gban-header-bar">
+                        <span class="gban-last-pick-title ${teamKey}">LAST PICK</span>
+                        <span class="gban-team-label">${teamName}</span>
                     </div>
-                    <div class="gban-hud-rows">
+                    <div class="gban-rows-wrapper">
                         ${rowsHTML}
                     </div>
                 `;
@@ -424,30 +507,50 @@
             const lockedClass = slot.locked ? 'locked' : '';
             const pulseClass = slot.drafting ? (team === 't1' ? 'drafting-blue' : 'drafting-red') : '';
             const hoverClass = (heroId && !slot.locked) ? 'unlocked-hover' : '';
-            const activeClass = heroId ? 'active' : '';
 
-            let displayName = slot.playerName || role.toUpperCase();
-            if (displayName.startsWith('P') && !isNaN(displayName.substring(1))) {
-                displayName = `${team.toUpperCase()} ${role.toUpperCase()}`;
+            let heroName = '';
+            if (heroId) {
+                heroName = heroNameMap[heroId] || heroId.replace(/\.[^.]+$/, '').split('_')[0];
+                if (heroName === "Zanis") heroName = "Triệu Vân";
+                heroName = heroName.toUpperCase();
             }
 
+            let playerName = slot.playerName || '';
+            if (!playerName || (playerName.startsWith('P') && !isNaN(playerName.substring(1)))) {
+                playerName = `${team.toUpperCase()} ${role.toUpperCase()}`;
+            }
+
+            const roleLabelMap = {
+                'top': 'TOP',
+                'jg': 'JUNGLE',
+                'mid': 'MID',
+                'ad': 'AD CARRY',
+                'sp': 'SUPPORT'
+            };
+            const roleLabel = roleLabelMap[role] || role.toUpperCase();
+
             const heroImgTag = heroId
-                ? `<img src="images/${heroId}" class="pick-hero-img-full ${activeClass}" style="${imgStyle}">`
-                : '';
+                ? `<img src="images/${heroId}" class="deck-hero-artwork-img" style="${imgStyle}">`
+                : `<div class="deck-empty-hero-bg"></div>`;
 
             return `
-                <div class="pick-slot-horiz ${team} ${lockedClass} ${pulseClass} ${hoverClass}">
-                    <div class="role-corner-badge">
-                        <div class="role-icon-crop">
-                            <img src="images/${role}.jpg" alt="${role}">
-                        </div>
-                        <span class="role-text-badge">${role.toUpperCase()}</span>
+                <div class="deck-pick-card ${team} ${lockedClass} ${pulseClass} ${hoverClass}">
+                    <div class="deck-team-rule ${team}"></div>
+                    <div class="deck-role-badge ${team}">
+                        <span class="deck-role-text">${roleLabel}</span>
                     </div>
-                    ${heroImgTag}
-                    <div class="pick-pulse-overlay"></div>
-                    <div class="pick-label-bottom">
-                        <span class="pick-label-text">${displayName}</span>
+                    <div class="deck-hero-artwork-box">
+                        ${heroImgTag}
+                        <div class="deck-hero-shading"></div>
                     </div>
+                    <div class="deck-hero-name ${heroId ? 'visible' : ''}">
+                        <span>${heroName}</span>
+                    </div>
+                    <div class="deck-name-bar">
+                        <span class="deck-player-name">${playerName}</span>
+                        <div class="deck-name-baseline ${team}"></div>
+                    </div>
+                    <div class="deck-pulse-overlay"></div>
                 </div>
             `;
         }
@@ -458,13 +561,13 @@
             const lockedClass = slot.locked ? 'locked' : '';
             const pulseClass = slot.drafting ? (team === 't1' ? 'drafting-blue' : 'drafting-red') : '';
             const hoverClass = (heroId && !slot.locked) ? 'unlocked-hover' : '';
-            
+
             let banPath = '';
             if (heroId) {
                 const hero = (heroesList && heroesList.length > 0) ? heroesList.find(h => h.id === heroId) : null;
                 if (hero) {
                     let searchName = hero.name;
-                    if (searchName === "Zanis") searchName = "Tri\u1ec7u V\u00e2n";
+                    if (searchName === "Zanis") searchName = "Triệu Vân";
                     const encodedName = encodeURIComponent(searchName);
                     banPath = `images/ban/${encodedName}.jpg`;
                 } else {
@@ -473,17 +576,14 @@
             }
 
             const banImgTag = banPath
-                ? `<img src="${banPath}" class="ban-hero-img" onerror="this.onerror=null;this.src='images/${heroId}'">`
-                : `<div class="ban-empty-emblem">
-                       <svg viewBox="0 0 24 24" width="22" height="22">
-                           <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm3.5 12.09l-1.41 1.41L12 13.41 9.91 15.5 8.5 14.09 10.59 12 8.5 9.91 9.91 8.5 12 10.59 14.09 8.5 15.5 9.91 13.41 12l2.09 2.09z" fill="currentColor"/>
-                       </svg>
-                   </div>`;
+                ? `<img src="${banPath}" class="deck-ban-hero-img" onerror="this.onerror=null;this.src='images/${heroId}'">`
+                : `<div class="deck-ban-empty"></div>`;
 
             return `
-                <div class="ban-box-mini ${team} ${lockedClass} ${pulseClass} ${hoverClass}">
+                <div class="deck-ban-box ${team} ${lockedClass} ${pulseClass} ${hoverClass}">
                     ${banImgTag}
-                    <div class="ban-pulse-overlay"></div>
+                    <div class="deck-ban-strike"></div>
+                    <div class="deck-ban-pulse"></div>
                 </div>
             `;
         }
@@ -534,26 +634,40 @@
         }
 
         function renderRevealLogic(data, td, revTuning, masterConfigs) {
-            const overlay = document.getElementById('reveal-overlay');
-            overlay.innerHTML = `
-                <div class="reveal-row top" id="rev-t2">
-                    <div class="reveal-team-name">${td.t2.name}</div>
-                </div>
-                <div class="reveal-row bottom" id="rev-t1">
-                    <div class="reveal-team-name">${td.t1.name}</div>
-                </div>
-            `;
-            const t1Box = document.getElementById('rev-t1');
-            const t2Box = document.getElementById('rev-t2');
+            const t1Name = (td.t1 && td.t1.name) ? td.t1.name : "SAIGON PHANTOM";
+            const t2Name = (td.t2 && td.t2.name) ? td.t2.name : "ONE STAR ESPORTS";
+            const t1Score = (td.t1 && td.t1.score !== undefined) ? td.t1.score : 0;
+            const t2Score = (td.t2 && td.t2.score !== undefined) ? td.t2.score : 0;
+            const stageStr = (data.stage && data.stage.trim()) ? data.stage.trim() : "GROUP STAGE / 2ND LEG";
+            const seriesStr = (data.seriesType && data.seriesType.trim()) ? data.seriesType.trim() : "VÁN 1";
+
+            document.getElementById('rev-title-t1').innerText = t1Name;
+            document.getElementById('rev-title-t2').innerText = t2Name;
+            document.getElementById('rev-tag-t1').innerText = t1Name.substring(0, 4).toUpperCase();
+            document.getElementById('rev-tag-t2').innerText = t2Name.substring(0, 4).toUpperCase();
+            document.getElementById('rev-band-score-t1').innerText = t1Score;
+            document.getElementById('rev-band-score-t2').innerText = t2Score;
+            document.getElementById('rev-band-game').innerText = seriesStr;
+            document.getElementById('rev-header-stage').innerText = stageStr;
+            document.getElementById('rev-footer-t1').innerText = `BLUE SIDE / ${t1Name}`;
+            document.getElementById('rev-footer-t2').innerText = `${t2Name} / RED SIDE`;
+
+            const t1Box = document.getElementById('rev-cards-t1');
+            const t2Box = document.getElementById('rev-cards-t2');
+            t1Box.innerHTML = '';
+            t2Box.innerHTML = '';
+
+            const roles = ['TOP', 'JUNGLE', 'MID', 'AD CARRY', 'SUPPORT'];
+
             for(let i=0; i<5; i++) {
                 const s1 = data[`t1_p${i}`] || {};
                 const s2 = data[`t2_p${i}`] || {};
-                t1Box.innerHTML += createCard('t1', i, td.t1.players[i], td.t1.playerPhotos[i], revTuning[`t1_p${i}`], s1.heroId, masterConfigs);
-                t2Box.innerHTML += createCard('t2', i, td.t2.players[i], td.t2.playerPhotos[i], revTuning[`t2_p${i}`], s2.heroId, masterConfigs);
+                t1Box.innerHTML += createRevealCard('blue', i, td.t1.players[i], td.t1.playerPhotos[i], revTuning[`t1_p${i}`], s1.heroId, masterConfigs, roles[i]);
+                t2Box.innerHTML += createRevealCard('red', i, td.t2.players[i], td.t2.playerPhotos[i], revTuning[`t2_p${i}`], s2.heroId, masterConfigs, roles[i]);
             }
         }
 
-        function createCard(team, idx, pName, photo, tuning, heroId, masterConfigs) {
+        function createRevealCard(side, idx, pName, photo, tuning, heroId, masterConfigs, role) {
             const cfg = tuning || { zoom: 100, offx: 50, offy: 50 };
             const photoStyle = `transform: scale(${cfg.zoom/100}); object-position: ${cfg.offx}% ${cfg.offy}%`;
             const heroCfg = (masterConfigs && heroId && masterConfigs[heroId]) ? masterConfigs[heroId] : { zoom: 100, offx: 50, offy: 20 };
@@ -566,25 +680,23 @@
             const backImgTag = heroId ? `<img src="images/${heroId}" style="${heroStyle}">` : '';
             
             return `
-                <div class="reveal-card">
-                    <div class="card-inner">
-                        <div class="card-face card-front">
-                            <div class="player-photo-container">
-                                <img src="${photo || DEFAULT_PLAYER_SVG}" class="player-photo" data-player-id="${team}_p${idx}" style="${photoStyle}">
-                            </div>
-                            <div class="card-label">
-                                <div class="p-reveal-name">${pName}</div>
-                            </div>
-                        </div>
-                        <div class="card-face card-back">
-                            <div class="player-photo-container">
-                                ${backImgTag}
-                            </div>
-                            <div class="card-label">
-                                <div class="h-reveal-name" style="font-size:22px; font-weight:900; color:#ffcc00;">${heroName}</div>
-                            </div>
-                        </div>
+                <div class="rev-card-frame ${side}">
+                    <div class="rev-card-accent ${side}"></div>
+                    <div class="rev-role-plaque">
+                        <span class="rev-role-text ${side}">${role}</span>
                     </div>
+                    <div class="rev-artwork-stage">
+                        <div class="rev-photo-box">
+                            <img src="${photo || DEFAULT_PLAYER_SVG}" class="player-photo" data-player-id="${side}_p${idx}" style="${photoStyle}">
+                        </div>
+                        <div class="rev-hero-box">
+                            ${backImgTag}
+                        </div>
+                        <div class="rev-card-gradient"></div>
+                    </div>
+                    <div class="rev-card-hero-name">${heroName}</div>
+                    <div class="rev-card-player-name">${pName || `PLAYER ${idx+1}`}</div>
+                    <div class="rev-card-bottom-edge"></div>
                 </div>
             `;
         }
